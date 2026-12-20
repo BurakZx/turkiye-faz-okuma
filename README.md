@@ -1,146 +1,94 @@
 # Türkiye'ye Özgü Sismik Veriler için Otomatik Faz Okuma ve Karar Destek Sistemi
 
-Türkiye kayıtlarında P ve S dalgalarının varış zamanlarını derin öğrenmeyle otomatik okuyan ve okumaların analist tarafından onaylanıp düzeltildiği bir **karar destek sistemi** için tasarım ve prototip.
+**TR** | [EN](#english)
 
-> İstanbul Ticaret Üniversitesi, Bilgisayar Mühendisliği. *Bilişim Tasarım Projesi* (2026–2027). **Durum:** tasarım tamamlandı; veri hattı, CRNN prototipi, ön deneme ve uçtan uca dikey dilim (API + SQLite + analist paneli) çalışıyor; model eğitimi 2027 baharında.
+Türkiye kayıtlarında P ve S dalgalarının varış zamanlarını derin öğrenmeyle okuyan modellerin karşılaştırılması ve okumaların analist tarafından onaylanıp düzeltildiği bir karar destek prototipi (API + SQLite + Streamlit paneli). İstanbul Ticaret Üniversitesi, Bilgisayar Mühendisliği, *Bilişim Tasarım Projesi* (2026-2027).
 
-## Neden?
+## Sonuçların dürüst özeti
 
-Deprem kataloğunun ve sismik izlemenin ilk adımı faz okumadır. Hazır derin öğrenme modelleri (PhaseNet, EQTransformer) bölgeler arasında genellikle hafif başarım kaybıyla aktarılabiliyor (Münchmeyer vd., 2022). Ancak SeisBench'teki 29 hazır ağırlığın hiçbiri Türkiye'ye özgü bir veriyle eğitilmemiştir (küresel kümelerde Türkiye kaynaklı iz payı: STEAD %0,43, GEOFON %1,13; `src/kuresel_kume_turkiye.py`) ve Türkiye'deki faz bazlı davranışları yeterince belgelenmemiştir. Makine öğrenmesi okumalarını analist denetimine açan operasyonel araçlar (GFZ scdlpicker, gempa dlpick) mevcuttur; bu projenin farkı, **analist düzeltmelerini sürümlü bir yeniden eğitim döngüsüne bağlamak** ve Türkiye'de faz bazlı değerlendirmedir.
+Özgün model, 357.571 parametreli bir CRNN'dir (`src/crnn_model.py`). Hazır PhaseNet ve EQTransformer ağırlıkları (SeisBench: original, stead, instance) ve ince ayarlı PhaseNet ile karşılaştırıldı. Değerlendirme, her tur için bir kez ve kilit dosyasıyla yapıldı (aşağıya bakın). Tüm sayılar `sonuclar/` altındaki CSV dosyalarındandır.
 
-## Sistem mimarisi
-
-![Mimari](diyagramlar/png/01_sistem_mimarisi.png)
-
-| Katman | Bileşenler |
-|---|---|
-| Veri | KOERI EIDA FDSN istemcisi (ObsPy), ön işleme (filtre, 100 Hz, Z-N-E), HDF5 deposu |
-| Model | PhaseNet, EQTransformer (SeisBench) ve özgün **CRNN** (`src/crnn_model.py`), eğitim/transfer öğrenme, değerlendirme |
-| Servis *(dikey dilim çalışıyor)* | FastAPI REST API (`servis/api.py`), SQLite → PostgreSQL, rol tabanlı yetkilendirme *(planlandı)* |
-| Sunum *(dikey dilim çalışıyor)* | Analist paneli (`servis/panel.py`): okumayı onayla / düzelt / reddet → düzeltme yeni eğitim etiketi olur |
-
-Diğer tasarım belgeleri `diyagramlar/` altında: kullanım senaryosu, sınıf diyagramı, aktivite diyagramı, veri akış diyagramları (seviye 0 ve 1), ER diyagramı ve arayüz taslağı. Kaynaklar `.puml` (PlantUML) ve `.dot` (Graphviz) biçiminde, çıktılar `png/` altında.
-
-## Özgün CRNN
-
-![CRNN](diyagramlar/png/09_crnn_mimarisi.png)
-
-- Çok ölçekli paralel evrişim (k = 7, 15, 31, 63), 3 kodlayıcı blok, 2 katmanlı çift yönlü GRU, atlama bağlantılı çözücü. Toplam **357.571 parametre**.
-- **Bileşik kayıp:** `L = BCE_N + w_P·BCE_P + w_S·BCE_S + λ(|t̂_P − t_P| + |t̂_S − t_S|)`. Burada `t̂`, olasılık eğrisinin **yerel** soft-argmax'ı (en yüksek tepenin ±1 s çevresi); küresel soft-argmax taban olasılıkla pencere ortasına kayar ve iki olaylı pencerede tepelerin arasına düşer. Pencerede faz yoksa zaman terimi maskelenir.
-- **Durum:** kodlandı ve test edildi, **henüz eğitilmedi.**
-
-## Ön deneme: hazır modeller KOERI okumalarına karşı
-
-- **Veri:** 2025'teki 8 Batı Türkiye depremi (M4,9–6,2), 47 KO istasyonu (18–165 km).
-- **Referans:** 153 P + 43 S okuması. Kaynak, ISC bülteninin ISF çıktısında raporlayan ajansı **ISK** (KOERI) olan satırlar.
-- **Tolerans:** P için ±0,5 s, S için ±1,0 s.
-- **Eşik:** Tüm ağırlıklara ortak 0,3 uygulandı.
-
-| Model | P F1 | S F1 | S ortalama sapma (s) |
-|---|---|---|---|
-| PhaseNet (original) | 0,79 | 0,69 | +0,23 |
-| PhaseNet (STEAD) | 0,79 | 0,71 | +0,15 |
-| PhaseNet (INSTANCE) | 0,83 | 0,52 | +0,19 |
-| EQTransformer (original) | 0,56 | 0,60 | +0,20 |
-| EQTransformer (STEAD) | 0,77 | 0,71 | +0,16 |
-| EQTransformer (INSTANCE) | **0,84** | 0,58 | +0,20 |
-
-![F1](sekiller/on_deneme_f1.png)
-
-**S gecikmesi olay bazında:** Ortalama S sapması (+0,15…+0,23 s) yanıltıcıdır. Gecikme esasen 23 Nisan 2025 Marmara dizisinde (M6,2 ve aynı gün M4,9; 24 S okuması, ≈ +0,3 s). 2 Ekim M5,0 olayındaki +0,72 s yalnızca 3 okumaya dayanır; diğer beş depremde (16 S, 8'i tek olaydan) sapma −0,09…+0,15 s'dir. Olay düzeyinde %95 güven aralığı 6 modelin 3'ünde sıfırı içerir. Bu nedenle bulgu, asıl deneyde sınanacak bir hipotezdir (`src/olay_analizi.py`).
-
-![Olay bazlı S](sekiller/olay_bazli_s_artik.png)
-
-**Veri hacmi:** ISC bülteninden rastgele 12 haftalık örneklemle 2020–2025 için 200 km içinde yaklaşık 1,37 milyon P ve 0,46 milyon ISK S okuması bekleniyor; bunların ~%19'u Doğu Anadolu Fay Zonu çevresinde. KOERI servisinden tümünü tek akışla indirmek ≈ 2 ay sürer (`src/indirme_hizi.py`).
-
-Tüm sonuçlar `sonuclar/` altında: `ozet_metrikler.csv`, `eslesmeler.csv`, `referans_okumalar.csv`, `olay_bazli_artik.csv`, `artik_ayristirma.csv`, `veri_hacmi_tahmini.csv`, `guc_analizi.csv`, `ON_DENEME_OZETI.md`.
-
-**F1 belirsizliği:** Olay düzeyinde bootstrap ile P F1 güven aralıkları ≈ ±0,07; S'de çok geniş (ör. STEAD 0,61–0,95), bu yüzden S F1 farkları anlamlı değildir. M6,2 depremi çıkarıldığında S F1 0,71'den 0,86'ya çıkıyor; S başarımını büyük ölçüde bu olay aşağı çekiyor (`sonuclar/f1_guven_araligi.csv`). INSTANCE ağırlıkları P'de güçlü ama S'de zayıf; STEAD iki fazda dengeli.
-
-**Sınırlılıklar:**
-- Örneklem küçük (8 olay). Olay düzeyinde bootstrap güven aralıkları hesaplandı (8 olayla yaklaşık); McNemar gibi eşleştirilmiş testler ve pratik eşiğe dayalı karar asıl deneyde yapılacak.
-- Bültende okumanın elle mi otomatik mi yapıldığı belirtilmiyor.
-- S referansı az (43 okuma) ve yarısı tek depremden.
-- FP yalnızca referanslı istasyon/fazda sayıldı; precision iyimserdir.
-- Hazır ağırlıkların kendi varsayılan eşikleri denenmedi.
+- **H3 (CRNN, ince ayarlı PhaseNet'ten ve hazır modellerden daha iyidir) desteklenmedi.**
+- **CRNN, ince ayarlı PhaseNet'ten daha iyi değildi.** Tur 1 (54 olay): F1 farkı P +0,004 [-0,018; 0,026], S -0,019 [-0,066; 0,034] (`sonuclar/final_2026_farklar.csv`).
+- Tur 1'de P F1: CRNN 0,779, ince ayarlı PhaseNet 0,776, eğitimsiz hazır modeller 0,699-0,772. S F1: CRNN 0,710, ince ayarlı PhaseNet 0,730, hazır modeller 0,738-0,777 (`sonuclar/final_2026_f1.csv`). PhaseNet-stead'e göre S farkı -0,059 [-0,101; -0,012].
+- **Tur 2** (yeni, dokunulmamış test kümesi): ilk CRNN, S'de PhaseNet-stead'in -0,089 [-0,117; -0,061], EQTransformer-instance'ın -0,084 [-0,114; -0,054] altındaydı. S ağırlıklı CRNN farkı kapattı ama hâlâ PhaseNet-stead'in -0,047 [-0,074; -0,022] altındaydı (`sonuclar/t35_farklar.csv`; çoklu karşılaştırma düzeltmesiz).
+- **Tur 3** (yeni test kümesi, 122 olay): S'de damıtılmış CRNN ile en iyi hazır modeller arasında anlamlı fark yoktur (tüm güven aralıkları sıfırı içerir, Holm p >= 0,62). **P'de damıtılmış CRNN, EQTransformer-instance'tan -0,057 [-0,091; -0,024] (Holm p = 0,007) ve EQTransformer-stead'ten -0,057 [-0,093; -0,023] (Holm p = 0,004) anlamlı derecede kötüdür**; PhaseNet-stead ile fark yoktur (+0,001) (`sonuclar/t3_farklar.csv`).
+- İlk CRNN'e göre (S +0,098 [0,048; 0,145], Holm p = 0,004) ve ince ayarlı PhaseNet'e göre (S +0,048 [0,015; 0,081], Holm p = 0,020) görülen iyileşmeler **post hoc**'tur: değerlendirmeden sonra görülmüştür ve yeni bir testle doğrulanması gerekir (`sonuclar/tur3/kesif_farklar.csv`).
+- Topluluklar (ensemble) **bizim CRNN'imiz değildir**; birkaç modelin birleşimidir ve CRNN başarımı olarak sunulmamalıdır.
+- Sınırlılıklar: referans okumalar ISC bülteninden (ISK/AFAD) alındı, bültende elle/otomatik ayrımı yoktur; S referansı P'den azdır; yalnızca KOERI (KO ağı) dalga formları kullanıldı.
 
 ## Depo yapısı
 
 ```
-src/
-  crnn_model.py     özgün CRNN + bileşik kayıp
-  on_deneme.py      veri indirme (USGS, ISC ISF, KOERI FDSN) + hazır modellerle değerlendirme
-  hiz_olcumu.py     CPU çıkarım süresi ölçümü
-  grafikler.py      sonuç grafikleri
-  olay_analizi.py   S gecikmesinin olay / bölge / Sg-Sn ayrıştırması, olay bootstrap'ı
-  veri_hacmi_tahmini.py  2020–2025 KOERI okuma sayısı tahmini (DAFZ çevresi ayrı) + güç analizi
-  indirme_hizi.py   KOERI FDSN indirme hızı ölçümü (tüm kayıtlar tek akışla ≈ 2 ay)
-  kuresel_kume_turkiye.py  STEAD/GEOFON/NEIC üst verisinde Türkiye kayıtlarının payı
-servis/             dikey dilim: api.py (FastAPI+SQLite), panel.py (Streamlit), okuyucu.py (FazOkuyucu), demo_video.py
-tests/              birim ve entegrasyon testleri (pytest, 23 test)
-diyagramlar/        UML / DFD / ER / mimari (kaynak + PNG)
-sonuclar/           ön deneme sonuçları (CSV) ve özet
-sekiller/           grafikler
-veri/               ham veri (git'e eklenmez; bkz. veri/README.md)
+src/            veri indirme, eğitim (egitim_crnn.py), CRNN (crnn_model.py), değerlendirme ve istatistik betikleri
+tests/          pytest testleri
+servis/         dikey dilim: api.py (FastAPI + SQLite), panel.py (Streamlit), okuyucu.py
+demo_baslat.sh  tek komutla demo (servis + 6 örnek kayıt + panel)
+modeller/       dondurulmuş kontrol noktaları (*.pt, PyTorch state_dict, toplam ~170 MB) ve kalibrasyon.json
+sonuclar/       özet tablolar (CSV); tur2/ ve tur3/ dondurma ve doğrulama tabloları
+sekiller/, diyagramlar/, sekil_betikleri/
+veri/           boş (veri git'e eklenmez; bkz. DATA_LICENSES.md ve veri/README.md)
 ```
 
-## Kurulum ve çalıştırma
+`sonuclar/` içinde **olay katalogları ve faz okuma listeleri bulunmaz** (ek_*_katalog/referans, olcek_*, referans_okumalar, eşleşme dosyaları): ISC ve KOERI için yeniden dağıtım koşulları doğrulanamadı. Bu yüzden `src/veri_olcekle.py` ve `src/veri_olcekle_ek.py` ile kaynaklardan indirilir (bkz. `DATA_LICENSES.md`). Bu dosyalara bağlı betikler veriyi indirmeden çalışmaz.
+
+## Kurulum
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+.venv/bin/pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu   # GPU icin CUDA surumu
 .venv/bin/pip install -r requirements.txt
-
-.venv/bin/python -m pytest -q tests        # birim testleri
-.venv/bin/python src/crnn_model.py         # CRNN doğrulaması
-.venv/bin/python src/on_deneme.py          # veriyi indirir ve ön denemeyi çalıştırır (~10–40 dk)
-.venv/bin/python src/grafikler.py          # grafikler
-.venv/bin/python src/hiz_olcumu.py         # hız ölçümü
-.venv/bin/python src/olay_analizi.py       # olay bazlı S analizi
+.venv/bin/python -m pytest -q
 ```
 
-### Dikey dilim
+## Yeniden üretme
 
-```bash
-.venv/bin/uvicorn servis.api:app --port 8000          # API (ilk istekte PhaseNet-STEAD indirilir)
-.venv/bin/python -m servis.ornek_yukle us7000pufs 10  # src/on_deneme.py ile indirilmiş kayıtları yükler
-.venv/bin/streamlit run servis/panel.py               # http://localhost:8501
-```
+1. **Veri indir** (ISC bülteni, KOERI FDSN, USGS olay listesi; sürdürülebilir, tekrar çalıştırılabilir):
+   `python src/veri_olcekle.py --max-olay 150` (ana küme, 2020-2025, M>=4,5), ek kümeler için `python src/veri_olcekle_ek.py --etiket y2010|m40|y2000|y2026 ...`, ardından `python src/kapsam_ve_bolme.py`.
+2. **Eğit:** `python src/egitim_crnn.py --model crnn|phasenet-stead --epok 30 --pos-agirlik 20 --secim f1 --ad <ad>` (tur betikleri: `src/tur2_egitim.sh`, `src/tur3_egitim.sh`). Eşikler ve kontrol noktaları yalnızca doğrulama verisiyle seçilir.
+3. **Dondur:** `src/tur2_dondur.py`, `src/tur3_dondur.py` (modeller ve eşikler `sonuclar/tur2|tur3/final_modeller.json` içine yazılır, SHA-256 özetleri `checkpoint_sha256.txt`).
+4. **Tek kilitli değerlendirme:** `python src/final_2026.py` (tur 1), `python src/final_t35.py` (tur 2), `python src/final_t3.py` (tur 3). Her biri ilk çalıştırmada bir kilit dosyası (`sonuclar/final_*_KILIT`) yazar ve ikinci kez çalışmayı reddeder. Kilit dosyaları depoda yoktur.
+5. **Demo:** `bash demo_baslat.sh` (panel: http://localhost:8501, API: http://localhost:8000/docs). Örnek kayıtlar `veri/mseed/` altından yüklenir; veri indirilmeden panel boş açılır.
+6. **Testler:** `.venv/bin/python -m pytest -q` (depo kökünden).
 
-![Panel](sekiller/dikey_dilim_panel.png)
+## Veri ve lisans
 
-Altyazılı demo videosu (40 s; API'ye kayıt yükleme → panelde onay/düzeltme → eğitim etiketleri): [`sekiller/dikey_dilim_demo.mp4`](sekiller/dikey_dilim_demo.mp4)
-
-Diyagramları yeniden üretmek için Graphviz ve PlantUML gerekir:
-
-```bash
-cd diyagramlar && for f in *.dot; do dot -Tpng -Gdpi=200 $f -o png/${f%.dot}.png; done && plantuml -tpng -charset UTF-8 -o png *.puml
-```
-
-## Veri kaynakları ve atıf
-
-- **Dalga formları:** Kandilli Observatory and Earthquake Research Institute, Boğaziçi University (1971). *KOERI* [Data set]. https://doi.org/10.7914/SN/KO
-- **Faz okumaları:** International Seismological Centre (2026). *ISC Bulletin*. https://doi.org/10.31905/D808B830. 2024/11 sonrası veriler ISC tarafından henüz gözden geçirilmemiştir.
-- **Olay listesi:** USGS ComCat.
-- **Hazır modeller:** SeisBench (Woollam vd., 2022). PhaseNet (Zhu & Beroza, 2019), EQTransformer (Mousavi vd., 2020).
-
-## Yol haritası
-
-| Dönem | İş |
-|---|---|
-| Kas 2026 – Oca 2027 | Veri hattını tam ölçeğe çıkarma (2020–2025), tam baseline |
-| Şub – Mar 2027 | CRNN eğitimi ve 5 model transfer öğrenme deneyi |
-| Mar – Nis 2027 | Dikey dilimi genişletme: kimlik doğrulama, PostgreSQL, kör inceleme modu |
-| Nis – May 2027 | Karşılaştırmalı değerlendirme, istatistiksel testler, SUS kullanıcı testi |
-
-## Katkı ve teşekkür
-
-Projenin temelindeki araştırma önerisi (TÜBİTAK 2209-A / İstanbul Ticaret Üniversitesi BAP), Burak Can Tarhan, Hayrunnisa Açıkgöz ve Öğr. Gör. Dr. Dilara İçkecan tarafından birlikte hazırlanmıştır. CRNN'in çok ölçekli evrişim, P/S ayrı cezalı kayıp ve veri artırma fikirleri ile beş modellik deney tasarımı bu öneride tanımlanmıştır.
+Kod ve eğitilmiş ağırlıklar MIT lisanslıdır (`LICENSE`). Veri depoda yoktur; kaynaklar kendi koşullarına tabidir (`DATA_LICENSES.md`).
 
 ## Yapay zekâ kullanımı
 
-Kod, diyagram kaynakları ve belgelerin hazırlanmasında Anthropic Claude (Claude Code) destekleyici araç olarak kullanılmıştır. Tüm sonuçlar bu depodaki kodun ürettiği dosyalardan gelmektedir.
+Bu çalışmada Anthropic firmasının Claude (Claude Code) aracından şu aşamalarda destekleyici olarak yararlanılmıştır: (i) önceki araştırma önerilerinin ders kurallarına göre yeniden yapılandırılması ve rapor taslağının hazırlanması; (ii) UML, veri akış ve ER diyagramlarının PlantUML/Graphviz kaynak dosyalarının hazırlanması; (iii) CRNN prototipi ve grafik kodlarının yazılması ve hata ayıklama. Ön deneme sonuçlarındaki tüm sayılar, çalıştırılan kodun ürettiği CSV dosyalarından otomatik olarak alınmıştır. Yapay zekâ ile üretilen içerik, kod ve sonuçlar tarafımdan gözden geçirilmiştir. Raporun bilimsel doğruluğu ve akademik sorumluluğu öğrenciye aittir.
 
-## Lisans
+## Katkı ve teşekkür
 
-MIT. Ayrıntı için `LICENSE` dosyasına bakın.
+Projenin temelindeki araştırma önerisi (TÜBİTAK 2209-A / İstanbul Ticaret Üniversitesi BAP), Burak Can Tarhan, Hayrunnisa Açıkgöz ve Öğr. Gör. Dr. Dilara İçkecan tarafından birlikte hazırlanmıştır.
+
+---
+
+## English
+
+Comparison of deep-learning phase pickers (a custom 357,571-parameter CRNN, PhaseNet and EQTransformer from SeisBench, a fine-tuned PhaseNet) for P/S arrival picking on Turkish seismic records, plus a decision-support prototype (FastAPI + SQLite + Streamlit analyst panel). Istanbul Ticaret University, Computer Engineering, IT Design Project 2026-2027.
+
+### Honest summary of results
+
+All numbers come from the CSV files in `sonuclar/`. Each round was evaluated once on a frozen model set with a lock file.
+
+- **Hypothesis H3 (the CRNN beats fine-tuned PhaseNet and the ready models) is not supported.**
+- **The CRNN was not better than the fine-tuned PhaseNet.** Round 1 (54 events): F1 difference P +0.004 [-0.018, 0.026], S -0.019 [-0.066, 0.034].
+- **Round 2** (new untouched test set): the first CRNN was below PhaseNet-stead on S by -0.089 [-0.117, -0.061]; the S-weighted CRNN narrowed the gap but stayed below PhaseNet-stead (-0.047 [-0.074, -0.022], no multiplicity correction).
+- **Round 3** (new test set, 122 events): on S there is no significant difference between the distilled CRNN and the best ready models (all CIs include zero, Holm p >= 0.62). **On P the distilled CRNN is significantly worse than EQTransformer-instance (-0.057, Holm p = 0.007) and EQTransformer-stead (-0.057, Holm p = 0.004).**
+- Gains over the first CRNN (S +0.098) and over the fine-tuned PhaseNet (S +0.048) are **post hoc** and need confirmation on a new test set.
+- Ensembles are **not "our CRNN"**.
+- Limitations: references are ISC bulletin picks (ISK/AFAD), manual vs automatic origin unknown; KOERI (KO) waveforms only.
+
+### Layout, setup, reproduction
+
+See the Turkish sections above (same commands). In short: `pip install -r requirements.txt`; download data with `src/veri_olcekle.py` / `src/veri_olcekle_ek.py`; train with `src/egitim_crnn.py`; freeze with `src/tur2_dondur.py` / `src/tur3_dondur.py`; run the single locked evaluations `src/final_2026.py`, `src/final_t35.py`, `src/final_t3.py`; demo with `bash demo_baslat.sh`; tests with `python -m pytest -q`. Event catalogs and pick lists are not shipped (licence terms not verified); see `DATA_LICENSES.md`.
+
+### AI use
+
+The AI-use statement is given in Turkish above (section "Yapay zekâ kullanımı"), exactly as in the submitted report. Claude (Claude Code) was used as a supporting tool; the author reviewed all generated content and is responsible for it.
+
+### Licence
+
+Code and model weights: MIT. Data: not included, under the providers' own terms.

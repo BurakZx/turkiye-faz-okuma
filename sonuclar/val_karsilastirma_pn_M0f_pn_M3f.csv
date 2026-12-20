@@ -1,0 +1,13 @@
+model,val_set,faz,referans,best_thr,F1
+pn_M0f,val,P,229,0.2,0.659
+pn_M0f,val,S,71,0.15,0.714
+pn_M0f,val_m40,P,316,0.2,0.698
+pn_M0f,val_m40,S,119,0.15,0.741
+pn_M0f,val_y2010,P,162,0.2,0.723
+pn_M0f,val_y2010,S,68,0.15,0.628
+pn_M3f,val,P,229,0.2,0.654
+pn_M3f,val,S,71,0.15,0.712
+pn_M3f,val_m40,P,316,0.2,0.696
+pn_M3f,val_m40,S,119,0.15,0.753
+pn_M3f,val_y2010,P,162,0.2,0.741
+pn_M3f,val_y2010,S,68,0.15,0.652

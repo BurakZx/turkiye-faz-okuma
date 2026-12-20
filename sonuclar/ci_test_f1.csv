@@ -1,0 +1,17 @@
+model,faz,olay,referans,F1,ci_lo,ci_hi
+CRNN-v3,P,65,484,0.628,0.56,0.686
+CRNN-v3,S,65,131,0.683,0.611,0.782
+EQTransformer-instance,P,65,484,0.747,0.667,0.814
+EQTransformer-instance,S,65,131,0.703,0.582,0.82
+EQTransformer-original,P,65,484,0.544,0.46,0.613
+EQTransformer-original,S,65,131,0.667,0.542,0.783
+EQTransformer-stead,P,65,484,0.708,0.631,0.771
+EQTransformer-stead,S,65,131,0.722,0.651,0.811
+PhaseNet-STEAD-FT,P,65,484,0.649,0.585,0.707
+PhaseNet-STEAD-FT,S,65,131,0.718,0.648,0.81
+PhaseNet-instance,P,65,484,0.714,0.635,0.783
+PhaseNet-instance,S,65,131,0.649,0.511,0.789
+PhaseNet-original,P,65,484,0.701,0.627,0.765
+PhaseNet-original,S,65,131,0.707,0.622,0.812
+PhaseNet-stead,P,65,484,0.704,0.636,0.762
+PhaseNet-stead,S,65,131,0.711,0.644,0.805

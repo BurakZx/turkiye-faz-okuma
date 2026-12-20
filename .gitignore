@@ -14,9 +14,9 @@ veri/*
 servis/faz.db
 servis/arsiv/
 
-# Model ağırlıkları ve büyük çıktılar
-*.pt
-*.pth
+# Büyük çıktılar
+
+
 *.h5
 *.hdf5
 
@@ -26,3 +26,6 @@ servis/arsiv/
 .DS_Store
 Thumbs.db
 *:Zone.Identifier
+
+*.log
+.venv-gpu/

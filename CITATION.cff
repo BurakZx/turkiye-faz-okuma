@@ -1,12 +1,12 @@
 cff-version: 1.2.0
-message: "Bu yazılımı kullanırsanız lütfen aşağıdaki biçimde atıf yapın."
+message: "Bu yazılımı kullanırsanız lütfen aşağıdaki biçimde atıf yapın. / If you use this software, please cite it as below."
 title: "Türkiye'ye Özgü Sismik Veriler için Derin Öğrenme Tabanlı Otomatik Faz Okuma ve Karar Destek Sistemi"
 authors:
   - family-names: Tarhan
     given-names: Burak Can
     affiliation: "İstanbul Ticaret Üniversitesi"
-version: 0.2.0
-date-released: 2026-11-10
+version: 1.0.0
+date-released: 2026-12-21
 license: MIT
 keywords:
   - seismology

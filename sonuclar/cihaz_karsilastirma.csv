@@ -1,0 +1,5 @@
+model,cihaz,egitim_s_per_batch32,cikarim_s_per_iz,gpu_bellek_MB
+CRNN,cpu,16.1478,2.513,
+CRNN,cuda,0.0422,0.0497,351.0
+PhaseNet,cpu,0.8349,0.4756,
+PhaseNet,cuda,0.0564,0.0707,351.0

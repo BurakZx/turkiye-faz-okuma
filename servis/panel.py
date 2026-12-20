@@ -32,7 +32,7 @@ def kuyruk() -> list[dict]:
 
 
 st.title("Faz okuma - analist paneli")
-st.caption(f"Dikey dilim prototipi · API: {API} · Eşik altındaki (olasılık < 0,7) okumalar inceleme kuyruğundadır.")
+st.caption(f"Dikey dilim prototipi · API: {API} · Otomatik kabul eşiğinin altındaki okumalar inceleme kuyruğundadır (eşik modele göre kalibre edilir; kalibrasyonu geçmeyen modellerde tüm okumalar incelenir).")
 try:
     tum = httpx.get(f"{API}/okumalar", timeout=10).json()
 except httpx.HTTPError:

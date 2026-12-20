@@ -1,0 +1,17 @@
+faz,A,B,dF1,ci_lo,ci_hi,p,p_holm,ci_lo_duz,ci_hi_duz
+S,R3:CRNN-D,PhaseNet-stead,0.061,-0.026,0.16,0.188,1.0,-0.052,0.197
+S,R3:CRNN-D,EQTransformer-instance,0.052,-0.093,0.205,0.519,1.0,-0.15,0.248
+S,R3:CRNN-D,EQTransformer-stead,0.061,-0.031,0.168,0.206,1.0,-0.059,0.208
+S,R3:CRNN-D,R2:CRNN-S3,0.053,-0.009,0.112,0.093,0.744,-0.041,0.134
+S,R3:Topluluk-E,PhaseNet-stead,0.045,-0.015,0.119,0.167,1.0,-0.044,0.154
+S,R3:Topluluk-E,EQTransformer-instance,0.036,-0.08,0.152,0.553,1.0,-0.124,0.195
+S,R3:Topluluk-E,EQTransformer-stead,0.046,-0.017,0.118,0.192,1.0,-0.035,0.152
+S,R3:Topluluk-E,R2:CRNN-S3,0.037,-0.032,0.099,0.274,1.0,-0.075,0.119
+P,R3:CRNN-D,PhaseNet-stead,0.036,-0.001,0.077,0.058,0.464,-0.02,0.093
+P,R3:CRNN-D,EQTransformer-instance,-0.012,-0.097,0.047,0.814,1.0,-0.143,0.07
+P,R3:CRNN-D,EQTransformer-stead,0.0,-0.076,0.052,0.898,1.0,-0.117,0.063
+P,R3:CRNN-D,R2:CRNN-S3,0.009,-0.02,0.037,0.527,1.0,-0.029,0.048
+P,R3:Topluluk-E,PhaseNet-stead,0.031,-0.004,0.074,0.087,0.609,-0.016,0.088
+P,R3:Topluluk-E,EQTransformer-instance,-0.017,-0.072,0.037,0.534,1.0,-0.098,0.061
+P,R3:Topluluk-E,EQTransformer-stead,-0.005,-0.056,0.039,0.885,1.0,-0.082,0.054
+P,R3:Topluluk-E,R2:CRNN-S3,0.004,-0.044,0.057,0.868,1.0,-0.069,0.082

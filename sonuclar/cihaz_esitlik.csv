@@ -1,0 +1,3 @@
+model,max_olasilik_farki,ozdes_okuma_izleri,toplam_iz
+CRNN (crnn_v3.pt),0.000399,24,24
+PhaseNet (pn_M3f.pt),0.000321,24,24

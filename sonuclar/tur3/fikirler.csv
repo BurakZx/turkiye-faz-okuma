@@ -1,0 +1,25 @@
+no,grup,varyant,S_V1,S_V2,P_V1,P_V2,hukum
+1,Temel,Hazır PhaseNet-stead,0.686,0.748,0.658,0.681,karşılaştırma
+2,Temel,"S ağırlıklı CRNN (ikinci tur, 3 tohum ort.)",0.673,0.708,0.701,0.718,karşılaştırma
+3,Temel,Topluluk-B (ikinci tur),0.709,0.76,0.692,0.702,ikinci tur adayı
+4,Yöntem 1 damıtma,"alfa 0,5 (etiket + öğretmen), %30 rastgele pencere",0.625,0.626,0.685,0.703,kötü; bırakıldı
+5,Yöntem 1 damıtma,"alfa 0 (yalnızca öğretmen), %50 rastgele pencere, 3 tohum ort.",0.659,0.744,0.705,0.714,ADAY: CRNN-D
+6,Yöntem 1 damıtma,"alfa 0, %80 rastgele pencere (1 tohum)",0.671,0.754,0.694,0.705,fark yok; bırakıldı
+7,Yöntem 1 damıtma,"alfa 0,2 (1 tohum)",0.652,0.756,0.696,0.723,fark yok; bırakıldı
+8,Yöntem 1 damıtma,"öğretmen: PN-instance eklenmiş topluluk, 3 tohum ort.",0.675,0.738,0.708,0.709,CRNN-D'den ayırt edilemez; bırakıldı
+9,Yöntem 2 kendi kendine eğitim,damıtma ile birlikte (öğretmen olasılıkları = yumuşak sahte etiket),0.659,0.744,0.705,0.714,damıtma satırı 5 ile aynı
+10,Yöntem 3 öz denetimli ön eğitim,denenmedi,,,,,denenmedi: süre ve beklenen getiri düşük
+11,Yöntem 4 / veri (c) küresel ön eğitim,"STEAD parçası (20.000 iz, Türkiye kutusu dışı) ön eğitim + Türkiye ince ayarı (1 tohum)",0.657,0.706,0.7,0.724,S'de kötü; bırakıldı
+12,Yöntem 5 fizik farkındalıklı kod çözme,"PhaseNet-stead + 'S, P'den sonra gelmeli' kod çözme",0.691,0.745,0.658,0.681,"etkisiz (±0,005); bırakıldı"
+13,Yöntem 5 fizik farkındalıklı kod çözme,Topluluk-B + aynı kod çözme,0.714,0.758,0.692,0.702,etkisiz; bırakıldı
+14,Yöntem 5 fizik farkındalıklı kod çözme,komşu istasyon uyumu,,,,,denenmedi
+15,Yöntem 6 model birleşimi,Topluluk-B + PhaseNet-instance (Topluluk-E),0.712,0.771,0.702,0.711,ADAY: Topluluk-E (en iyi doğrulama)
+16,Yöntem 6 model birleşimi,Topluluk-B + EQT-stead,0.7,0.754,0.699,0.714,Topluluk-E'den iyi değil
+17,Yöntem 6 model birleşimi,Damıtılmış 3 CRNN + Topluluk-E bileşenleri,0.705,0.764,0.7,0.712,Topluluk-E'den iyi değil
+18,Yöntem 7 test zamanı artırma,PhaseNet-stead + zaman kaydırma ortalaması,0.639,0.652,0.652,0.65,kötü (zamanlama bulanıyor); bırakıldı
+19,Yöntem 7 test zamanı artırma,Topluluk-B + zaman kaydırma ortalaması,0.671,0.709,0.702,0.715,kötü; bırakıldı
+20,Yöntem 8 girdi fikirleri,"polarizasyon, spektrogram kanalı",,,,,denenmedi
+21,Veri (a),"ISC M 3,0-3,49: ilk 36 olaydan 2'sinde KOERI dalga formu",,,,,uygulanamaz; indirme durduruldu
+22,Veri (a),"ISC M 4,0-4,49, 2010-2019: 473 olay, 38'i kullanılabilir",,,,,çok az; vazgeçildi
+23,Veri (b),"başka FDSN merkezleri (HL, GE, HT, TU)",,,,,ikinci turdan önce denendi; katkı yok
+24,Veri (d),etiketsiz kayıtlar,,,,,yalnızca damıtmada rastgele pencereler olarak

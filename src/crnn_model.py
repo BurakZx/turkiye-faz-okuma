@@ -127,13 +127,19 @@ class BilesikKayip(nn.Module):
     olasılık eğrileri öğrenir. Eğitimde yerel pencere gerçek etiketin çevresinde alınır.
     """
 
-    def __init__(self, w_p: float = 1.0, w_s: float = 1.5, lam: float = 0.1, isinma_epok: int = 5):
+    def __init__(self, w_p: float = 1.0, w_s: float = 1.5, lam: float = 0.1, isinma_epok: int = 5,
+                 pos_agirlik: float = 1.0):
         super().__init__()
         self.w_p, self.w_s, self.lam, self.isinma_epok = w_p, w_s, lam, isinma_epok
+        # >1 up-weights samples near a phase (hedef > 0.1) in the P/S BCE terms; fights the
+        # ~1:300 class imbalance that made the first CRNN runs under-confident (peaks < 0.1).
+        self.pos_agirlik = pos_agirlik
 
     def forward(self, tahmin, hedef, t_p=None, t_s=None, epok: int | None = None):
         # tahmin, hedef: (B, 3, N) - kanal sırası [Gürültü, P, S]
-        bce = lambda i: F.binary_cross_entropy(tahmin[:, i].clamp(1e-6, 1 - 1e-6), hedef[:, i])
+        def bce(i):
+            w = 1.0 + (self.pos_agirlik - 1.0) * (hedef[:, i] > 0.1).to(tahmin.dtype) if i > 0 else None
+            return F.binary_cross_entropy(tahmin[:, i].clamp(1e-6, 1 - 1e-6), hedef[:, i], weight=w)
         kayip = bce(0) + self.w_p * bce(1) + self.w_s * bce(2)
         zaman = tahmin.new_zeros(())
         lam = 0.0 if (epok is not None and epok < self.isinma_epok) else self.lam

@@ -1,0 +1,348 @@
+evid,n,medyan,ortalama,mutlak_ort,referans,recall,M,bolge
+us7000py7q,64.0,0.22,0.247,0.248,66,0.97,4.5,Marmara
+us7000pufs,44.0,0.22,0.303,0.401,126,0.349,6.2,Marmara
+us7000pufy,30.0,0.2,0.218,0.224,42,0.714,5.0,Marmara
+us6000qznb,25.0,-0.22,-0.096,0.303,48,0.521,6.1,Aegean/West Anatolia
+us6000rl6n,24.0,0.16,0.153,0.177,24,1.0,5.0,Aegean/West Anatolia
+us7000jxsv,23.0,0.15,0.262,0.279,30,0.767,4.9,East Anatolia (EAF/Kahramanmaras)
+us6000rjvg,23.0,-0.62,-0.491,0.505,24,0.958,4.9,Aegean/West Anatolia
+us6000jmk0,22.0,0.17,0.151,0.25,36,0.611,4.5,East Anatolia (EAF/Kahramanmaras)
+us7000jkeb,22.0,0.215,0.25,0.304,30,0.733,4.8,North Anatolia/Black Sea
+us6000jpyq,21.0,0.01,-0.06,0.32,36,0.583,5.0,East Anatolia (EAF/Kahramanmaras)
+us7000puz4,21.0,0.3,0.179,0.362,24,0.875,4.6,Aegean/West Anatolia
+us6000q5sb,20.0,0.275,0.293,0.307,36,0.556,4.8,North Anatolia/Black Sea
+us7000cda2,19.0,-0.39,-0.446,0.446,30,0.633,4.6,Aegean/West Anatolia
+us7000fsfm,19.0,0.02,0.057,0.266,24,0.792,5.1,Other (Central/South/outside)
+us60007i49,19.0,0.08,0.223,0.245,24,0.792,5.0,Aegean/West Anatolia
+us6000abp5,19.0,0.08,0.127,0.26,24,0.792,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000kbcq,19.0,-0.17,-0.123,0.275,42,0.452,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000k0ne,19.0,-0.21,-0.328,0.329,30,0.633,4.5,East Anatolia (EAF/Kahramanmaras)
+us7000pugj,18.0,0.2,0.268,0.269,18,1.0,4.9,Marmara
+us6000kx2n,18.0,-0.145,-0.186,0.284,30,0.6,4.8,Other (Central/South/outside)
+us6000qg7w,18.0,-0.03,-0.062,0.097,18,1.0,4.5,North Anatolia/Black Sea
+us6000jm95,18.0,0.24,0.119,0.297,24,0.75,4.7,East Anatolia (EAF/Kahramanmaras)
+us6000rmjv,17.0,0.03,0.136,0.182,18,0.944,4.5,Aegean/West Anatolia
+us7000jgyv,17.0,0.08,0.116,0.149,36,0.472,5.0,East Anatolia (EAF/Kahramanmaras)
+us6000abpe,17.0,-0.01,0.065,0.133,18,0.944,4.5,East Anatolia (EAF/Kahramanmaras)
+us7000irp8,16.0,0.06,0.043,0.249,24,0.667,6.1,Marmara
+us700097h4,16.0,0.015,-0.029,0.219,30,0.533,4.9,Aegean/West Anatolia
+us7000pf7u,16.0,0.475,0.466,0.494,48,0.333,4.5,East Anatolia (EAF/Kahramanmaras)
+us7000krs4,16.0,-0.04,-0.298,0.433,42,0.381,4.8,Other (Central/South/outside)
+us7000kq2s,16.0,0.2,0.018,0.332,36,0.444,4.7,East Anatolia (EAF/Kahramanmaras)
+us7000futw,16.0,0.235,0.218,0.276,18,0.889,4.8,Marmara
+us6000jlpv,15.0,-0.04,0.071,0.239,24,0.625,4.8,East Anatolia (EAF/Kahramanmaras)
+us7000pvfk,15.0,-0.18,-0.244,0.3,24,0.625,4.7,East Anatolia (EAF/Kahramanmaras)
+us7000nni1,15.0,0.35,0.275,0.347,48,0.312,4.9,East Anatolia (EAF/Kahramanmaras)
+us6000jm96,15.0,0.04,0.136,0.321,24,0.625,5.0,East Anatolia (EAF/Kahramanmaras)
+us7000gghf,14.0,-0.16,-0.199,0.199,18,0.778,4.7,East Anatolia (EAF/Kahramanmaras)
+us6000kz45,14.0,-0.355,-0.225,0.394,36,0.389,5.2,East Anatolia (EAF/Kahramanmaras)
+us6000jln3,14.0,0.1,-0.076,0.379,30,0.467,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000jlmn,14.0,0.205,0.187,0.366,24,0.583,5.3,East Anatolia (EAF/Kahramanmaras)
+us6000nq9a,14.0,0.515,0.336,0.439,18,0.778,5.0,East Anatolia (EAF/Kahramanmaras)
+us60007fs4,13.0,0.14,-0.011,0.542,30,0.433,5.1,East Anatolia (EAF/Kahramanmaras)
+us60007lub,13.0,-0.29,-0.338,0.338,24,0.542,4.7,East Anatolia (EAF/Kahramanmaras)
+us6000jlr7,13.0,0.38,0.356,0.356,18,0.722,4.8,East Anatolia (EAF/Kahramanmaras)
+us6000jlry,13.0,0.75,0.742,0.742,30,0.433,4.7,East Anatolia (EAF/Kahramanmaras)
+us7000jmme,13.0,0.04,-0.008,0.194,24,0.542,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000jnmc,13.0,-0.12,-0.139,0.145,18,0.722,4.6,East Anatolia (EAF/Kahramanmaras)
+us6000ac28,13.0,0.21,0.248,0.338,18,0.722,5.5,East Anatolia (EAF/Kahramanmaras)
+us70007sgb,13.0,0.17,0.188,0.256,24,0.542,4.8,Aegean/West Anatolia
+us6000nza6,13.0,0.21,0.29,0.295,24,0.542,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000qhiq,13.0,-0.24,-0.165,0.257,24,0.542,5.8,Aegean/West Anatolia
+us6000kdm0,13.0,-0.19,-0.172,0.522,36,0.361,4.9,East Anatolia (EAF/Kahramanmaras)
+us6000dds6,13.0,-0.13,-0.112,0.13,18,0.722,4.5,East Anatolia (EAF/Kahramanmaras)
+us7000luac,12.0,0.065,0.087,0.148,12,1.0,5.1,Aegean/West Anatolia
+us6000rmmy,12.0,0.06,0.067,0.07,12,1.0,4.8,Aegean/West Anatolia
+us6000nzqk,12.0,-0.195,-0.2,0.2,12,1.0,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000rcfc,12.0,0.185,0.226,0.232,12,1.0,4.6,Aegean/West Anatolia
+us6000rjsu,12.0,0.105,0.127,0.238,12,1.0,6.0,Aegean/West Anatolia
+us6000jn97,12.0,0.205,0.189,0.249,12,1.0,4.6,East Anatolia (EAF/Kahramanmaras)
+us7000n0uq,12.0,-0.01,0.018,0.08,12,1.0,4.5,Aegean/West Anatolia
+us6000lfk2,12.0,-0.22,-0.247,0.322,12,1.0,4.6,North Anatolia/Black Sea
+us6000re6a,12.0,0.71,0.713,0.713,18,0.667,5.0,Marmara
+us6000m498,12.0,0.15,0.162,0.162,12,1.0,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000rl1h,12.0,-0.28,-0.283,0.283,12,1.0,4.8,Aegean/West Anatolia
+us7000quja,12.0,0.03,0.138,0.168,18,0.667,4.9,Aegean/West Anatolia
+us60007pkf,12.0,0.28,0.28,0.28,18,0.667,4.9,Aegean/West Anatolia
+us7000ggki,12.0,-0.415,-0.417,0.417,12,1.0,4.5,Other (Central/South/outside)
+us7000qxqv,12.0,0.47,0.428,0.428,12,1.0,5.1,Aegean/West Anatolia
+us7000jgic,12.0,0.16,0.085,0.227,30,0.4,4.7,East Anatolia (EAF/Kahramanmaras)
+us7000i8nr,12.0,-0.035,-0.034,0.094,12,1.0,4.8,East Anatolia (EAF/Kahramanmaras)
+us7000bnxn,12.0,-0.06,-0.038,0.251,18,0.667,4.6,East Anatolia (EAF/Kahramanmaras)
+us7000cmfa,12.0,0.13,0.112,0.318,30,0.4,5.0,East Anatolia (EAF/Kahramanmaras)
+us7000jm54,11.0,0.24,0.227,0.36,18,0.611,5.3,East Anatolia (EAF/Kahramanmaras)
+us7000gcr9,11.0,-0.79,-0.718,0.718,18,0.611,4.9,Other (Central/South/outside)
+us7000isne,11.0,0.06,0.012,0.092,12,0.917,4.5,Marmara
+us7000j4gh,11.0,0.08,0.091,0.204,24,0.458,4.7,East Anatolia (EAF/Kahramanmaras)
+us7000cmy8,11.0,-0.31,-0.401,0.457,18,0.611,4.5,Aegean/West Anatolia
+us6000jlta,11.0,0.2,0.195,0.363,24,0.458,5.0,East Anatolia (EAF/Kahramanmaras)
+us6000jmh3,11.0,0.23,0.229,0.345,18,0.611,5.1,East Anatolia (EAF/Kahramanmaras)
+us6000jm7k,11.0,-0.13,-0.204,0.213,24,0.458,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000e1pd,11.0,-0.04,-0.047,0.058,12,0.917,4.5,Aegean/West Anatolia
+us7000ghzy,11.0,-0.27,-0.166,0.216,18,0.611,4.6,East Anatolia (EAF/Kahramanmaras)
+us6000rfqg,11.0,-0.05,-0.025,0.061,12,0.917,4.9,Aegean/West Anatolia
+us6000n80m,11.0,-0.06,-0.059,0.075,12,0.917,4.7,Aegean/West Anatolia
+us6000rdf2,11.0,0.05,-0.062,0.198,12,0.917,5.2,Aegean/West Anatolia
+us6000jn4r,11.0,0.07,0.275,0.303,12,0.917,4.7,East Anatolia (EAF/Kahramanmaras)
+us6000di2c,11.0,-0.21,-0.316,0.316,12,0.917,4.6,Other (Central/South/outside)
+us7000m42k,11.0,-0.02,-0.01,0.077,12,0.917,4.7,Aegean/West Anatolia
+us7000pzcl,10.0,0.22,0.258,0.258,36,0.278,5.0,Other (Central/South/outside)
+us6000jnh1,10.0,0.01,0.221,0.265,12,0.833,4.7,East Anatolia (EAF/Kahramanmaras)
+us6000jm3c,10.0,-0.005,0.167,0.309,18,0.556,4.7,East Anatolia (EAF/Kahramanmaras)
+us6000plhn,10.0,0.135,0.141,0.141,12,0.833,5.0,Aegean/West Anatolia
+us6000rjwk,10.0,-0.075,-0.043,0.145,12,0.833,4.5,Aegean/West Anatolia
+us6000jlns,10.0,0.3,0.361,0.429,18,0.556,4.5,East Anatolia (EAF/Kahramanmaras)
+us7000iqln,10.0,0.585,0.254,0.484,24,0.417,4.6,Aegean/West Anatolia
+us7000ckak,10.0,-0.565,-0.346,0.644,24,0.417,4.6,East Anatolia (EAF/Kahramanmaras)
+us6000jm1p,10.0,-0.63,-0.576,0.576,24,0.417,5.2,East Anatolia (EAF/Kahramanmaras)
+us6000r3ie,10.0,0.095,0.076,0.114,12,0.833,4.8,Aegean/West Anatolia
+us6000jmgf,9.0,-0.51,-0.192,0.519,12,0.75,5.4,East Anatolia (EAF/Kahramanmaras)
+us7000jjrw,9.0,-0.24,-0.272,0.301,12,0.75,4.6,East Anatolia (EAF/Kahramanmaras)
+us600084bs,9.0,0.12,0.283,0.357,12,0.75,5.0,East Anatolia (EAF/Kahramanmaras)
+us6000jlmm,9.0,0.06,0.142,0.651,24,0.375,4.8,East Anatolia (EAF/Kahramanmaras)
+us6000jlrb,9.0,0.08,0.271,0.349,18,0.5,4.7,East Anatolia (EAF/Kahramanmaras)
+us6000jlwh,9.0,0.01,0.011,0.333,18,0.5,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000jm30,9.0,-0.56,-0.558,0.558,12,0.75,4.9,East Anatolia (EAF/Kahramanmaras)
+us6000jm69,9.0,-0.65,-0.409,0.556,18,0.5,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000jns2,9.0,-0.06,-0.04,0.127,12,0.75,4.6,East Anatolia (EAF/Kahramanmaras)
+us6000jrtz,9.0,-0.19,-0.262,0.267,24,0.375,4.7,East Anatolia (EAF/Kahramanmaras)
+us6000jntk,9.0,0.43,0.446,0.461,18,0.5,4.6,East Anatolia (EAF/Kahramanmaras)
+us7000mcs6,9.0,-0.01,-0.068,0.168,24,0.375,4.6,North Anatolia/Black Sea
+us6000ez0a,9.0,-0.11,-0.134,0.134,12,0.75,4.6,East Anatolia (EAF/Kahramanmaras)
+us6000aexu,9.0,0.35,0.491,0.491,12,0.75,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000ddkk,8.0,0.235,0.099,0.314,12,0.667,4.8,Aegean/West Anatolia
+us6000d3dd,8.0,0.295,0.26,0.272,24,0.333,5.5,East Anatolia (EAF/Kahramanmaras)
+us6000fq9m,8.0,-0.185,-0.049,0.239,18,0.444,4.6,Aegean/West Anatolia
+us7000l9r5,8.0,-0.01,0.008,0.103,18,0.444,4.6,East Anatolia (EAF/Kahramanmaras)
+us7000kxls,8.0,0.155,0.12,0.283,24,0.333,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000jn9a,8.0,0.365,0.491,0.491,18,0.444,4.6,East Anatolia (EAF/Kahramanmaras)
+us6000abnv,8.0,0.785,0.705,0.705,18,0.444,5.9,East Anatolia (EAF/Kahramanmaras)
+us7000adtk,8.0,0.03,0.02,0.045,18,0.444,5.4,Aegean/West Anatolia
+us7000ge92,8.0,-0.26,-0.21,0.283,24,0.333,4.6,Aegean/West Anatolia
+us7000h0wh,8.0,-0.02,-0.125,0.232,12,0.667,5.3,East Anatolia (EAF/Kahramanmaras)
+us6000jm5c,8.0,-0.12,-0.232,0.25,12,0.667,4.8,East Anatolia (EAF/Kahramanmaras)
+us6000jm2t,8.0,-0.235,-0.413,0.412,18,0.444,4.8,East Anatolia (EAF/Kahramanmaras)
+us6000lf1y,8.0,0.195,0.275,0.275,12,0.667,4.5,Other (Central/South/outside)
+us6000k2m4,8.0,-0.13,0.079,0.284,24,0.333,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000jq3c,8.0,0.04,0.134,0.199,18,0.444,4.6,East Anatolia (EAF/Kahramanmaras)
+us60007flw,8.0,-0.63,-0.24,0.675,12,0.667,4.5,East Anatolia (EAF/Kahramanmaras)
+us7000ir86,8.0,0.105,0.061,0.174,12,0.667,5.5,Aegean/West Anatolia
+us6000jp3y,7.0,-0.06,-0.084,0.09,24,0.292,4.6,East Anatolia (EAF/Kahramanmaras)
+us6000jrw4,7.0,0.23,0.107,0.327,30,0.233,5.2,East Anatolia (EAF/Kahramanmaras)
+us6000jm6p,7.0,0.26,0.323,0.337,18,0.389,5.4,East Anatolia (EAF/Kahramanmaras)
+us6000jlmy,7.0,0.23,0.297,0.297,12,0.583,4.8,East Anatolia (EAF/Kahramanmaras)
+us6000jr1t,7.0,0.54,0.574,0.574,12,0.583,4.9,East Anatolia (EAF/Kahramanmaras)
+us6000jriw,7.0,-0.11,0.019,0.253,18,0.389,5.2,Other (Central/South/outside)
+us7000leyu,7.0,0.16,0.397,0.397,24,0.292,4.5,East Anatolia (EAF/Kahramanmaras)
+us7000nrxw,7.0,0.1,0.107,0.107,12,0.583,4.9,East Anatolia (EAF/Kahramanmaras)
+us60007f7j,7.0,0.05,0.081,0.173,12,0.583,4.8,East Anatolia (EAF/Kahramanmaras)
+us7000jiph,7.0,-0.45,-0.453,0.453,18,0.389,4.8,Other (Central/South/outside)
+us6000isrr,7.0,0.38,0.29,0.29,12,0.583,5.0,East Anatolia (EAF/Kahramanmaras)
+us7000i3ym,7.0,0.27,0.51,0.51,12,0.583,4.7,Aegean/West Anatolia
+us7000f66b,7.0,-0.62,-0.34,0.531,18,0.389,5.1,Other (Central/South/outside)
+us7000fvfl,7.0,-0.71,-0.266,0.623,18,0.389,5.1,East Anatolia (EAF/Kahramanmaras)
+us6000jlsf,7.0,-0.62,-0.634,0.634,18,0.389,4.7,East Anatolia (EAF/Kahramanmaras)
+us6000jphu,6.0,0.245,0.247,0.257,24,0.25,4.6,East Anatolia (EAF/Kahramanmaras)
+us6000jral,6.0,-0.09,-0.12,0.12,18,0.333,4.5,Other (Central/South/outside)
+us6000m05l,6.0,-0.705,-0.657,0.657,12,0.5,4.6,East Anatolia (EAF/Kahramanmaras)
+us6000n148,6.0,0.485,0.478,0.478,12,0.5,4.5,Aegean/West Anatolia
+us6000jrdc,6.0,0.175,0.132,0.158,6,1.0,4.6,East Anatolia (EAF/Kahramanmaras)
+us6000ru32,6.0,0.045,0.048,0.055,6,1.0,4.5,Aegean/West Anatolia
+us6000pii1,6.0,0.325,0.4,0.437,24,0.25,4.6,East Anatolia (EAF/Kahramanmaras)
+us70006ye3,6.0,-0.05,-0.055,0.058,6,1.0,4.9,Marmara
+us6000jq74,6.0,0.805,0.745,0.745,18,0.333,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000g9c1,6.0,0.395,0.413,0.503,12,0.5,4.9,Other (Central/South/outside)
+us7000pe15,6.0,-0.105,-0.087,0.1,12,0.5,4.7,East Anatolia (EAF/Kahramanmaras)
+us7000mxzg,6.0,-0.435,-0.445,0.445,6,1.0,4.5,Aegean/West Anatolia
+us6000i1i3,6.0,-0.515,-0.42,0.477,12,0.5,4.7,Other (Central/South/outside)
+us6000ianw,6.0,0.23,0.232,0.232,6,1.0,5.0,Aegean/West Anatolia
+us7000lg2l,6.0,-0.135,-0.132,0.132,6,1.0,5.1,Marmara
+us6000jnar,6.0,-0.285,-0.285,0.285,6,1.0,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000jns9,6.0,0.635,0.64,0.64,12,0.5,4.8,East Anatolia (EAF/Kahramanmaras)
+us7000pufv,6.0,-0.1,-0.108,0.108,6,1.0,4.5,Marmara
+us6000jnwh,6.0,-0.165,-0.373,0.373,18,0.333,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000jnsj,6.0,0.275,0.27,0.27,6,1.0,4.7,East Anatolia (EAF/Kahramanmaras)
+us6000jnu7,6.0,-0.085,-0.102,0.108,6,1.0,4.7,East Anatolia (EAF/Kahramanmaras)
+us7000jhi7,6.0,-0.015,-0.015,0.038,6,1.0,4.8,East Anatolia (EAF/Kahramanmaras)
+us7000jjft,6.0,-0.255,-0.033,0.38,12,0.5,4.6,East Anatolia (EAF/Kahramanmaras)
+us7000gkl5,6.0,0.44,0.505,0.505,18,0.333,5.3,Other (Central/South/outside)
+us6000ja6e,6.0,-0.075,0.043,0.167,12,0.5,4.6,East Anatolia (EAF/Kahramanmaras)
+us6000jlpx,6.0,-0.01,0.003,0.037,6,1.0,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000jlmv,6.0,-0.08,-0.062,0.072,12,0.5,4.7,East Anatolia (EAF/Kahramanmaras)
+us7000c7ye,6.0,-0.205,-0.212,0.212,6,1.0,4.9,Aegean/West Anatolia
+us7000c6pg,6.0,0.125,0.237,0.237,12,0.5,4.5,East Anatolia (EAF/Kahramanmaras)
+us7000c7zh,6.0,-0.12,-0.122,0.122,6,1.0,5.3,Aegean/West Anatolia
+us7000ae1r,6.0,-0.104,-0.107,0.107,6,1.0,4.6,Aegean/West Anatolia
+us6000rn25,6.0,-0.03,-0.028,0.048,6,1.0,4.6,Aegean/West Anatolia
+us6000kagp,6.0,0.125,0.138,0.138,6,1.0,4.5,East Anatolia (EAF/Kahramanmaras)
+us7000e4ey,6.0,-0.095,-0.092,0.092,6,1.0,4.6,Aegean/West Anatolia
+us6000jly1,6.0,0.05,0.038,0.065,6,1.0,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000jmg1,6.0,0.445,0.352,0.505,18,0.333,5.0,East Anatolia (EAF/Kahramanmaras)
+us6000jmc7,6.0,-0.22,-0.22,0.22,12,0.5,4.7,East Anatolia (EAF/Kahramanmaras)
+us6000jm6b,6.0,0.355,0.348,0.348,6,1.0,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000jm7q,6.0,-0.755,-0.752,0.752,12,0.5,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000rhb0,6.0,0.15,0.158,0.158,6,1.0,4.7,Other (Central/South/outside)
+us6000jpdx,6.0,-0.43,-0.43,0.43,6,1.0,4.6,East Anatolia (EAF/Kahramanmaras)
+us7000jjv5,6.0,-0.445,-0.478,0.478,24,0.25,4.6,East Anatolia (EAF/Kahramanmaras)
+us7000jl0z,6.0,-0.335,-0.133,0.467,12,0.5,4.6,East Anatolia (EAF/Kahramanmaras)
+us7000j2pq,6.0,-0.13,-0.138,0.138,6,1.0,4.8,Aegean/West Anatolia
+us6000jlsg,6.0,0.055,0.045,0.062,6,1.0,4.6,East Anatolia (EAF/Kahramanmaras)
+us7000d1v3,6.0,-0.585,-0.562,0.562,6,1.0,4.8,Aegean/West Anatolia
+us6000jlsu,6.0,-0.3,-0.303,0.303,18,0.333,5.4,East Anatolia (EAF/Kahramanmaras)
+us6000jpff,6.0,0.36,0.51,0.51,12,0.5,5.2,Other (Central/South/outside)
+us6000jm13,6.0,0.24,0.24,0.24,6,1.0,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000jm2r,6.0,-0.02,0.103,0.167,24,0.25,5.3,East Anatolia (EAF/Kahramanmaras)
+us6000jlnn,5.0,-0.42,-0.29,0.446,12,0.417,5.7,East Anatolia (EAF/Kahramanmaras)
+us6000jlse,5.0,0.23,0.32,0.32,12,0.417,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000nyzk,5.0,-0.36,-0.042,0.486,18,0.278,6.0,East Anatolia (EAF/Kahramanmaras)
+us7000f8cs,5.0,0.3,0.184,0.276,12,0.417,4.6,Aegean/West Anatolia
+us7000cnf1,5.0,0.27,0.238,0.238,6,0.833,5.3,Other (Central/South/outside)
+us70007uxg,5.0,-0.13,-0.416,0.416,18,0.278,4.7,Other (Central/South/outside)
+us6000jntl,5.0,-0.56,-0.562,0.562,6,0.833,4.5,East Anatolia (EAF/Kahramanmaras)
+us70008mc2,5.0,-0.44,-0.198,0.574,18,0.278,4.7,Other (Central/South/outside)
+us6000lq9s,5.0,-0.14,0.008,0.364,12,0.417,5.3,East Anatolia (EAF/Kahramanmaras)
+us6000nwgc,5.0,0.16,-0.05,0.31,12,0.417,4.5,Other (Central/South/outside)
+us6000phj9,5.0,-0.06,0.016,0.096,6,0.833,4.5,Other (Central/South/outside)
+us6000jm5e,5.0,-0.46,-0.31,0.474,12,0.417,5.5,East Anatolia (EAF/Kahramanmaras)
+us6000p6yq,5.0,0.44,0.408,0.408,12,0.417,4.6,Aegean/West Anatolia
+us6000jnr6,5.0,-0.64,-0.65,0.65,12,0.417,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000inmr,5.0,-0.49,-0.486,0.486,12,0.417,5.3,Other (Central/South/outside)
+us7000knrn,5.0,-0.17,-0.144,0.144,6,0.833,4.7,Other (Central/South/outside)
+us6000dhd5,5.0,-0.04,-0.05,0.198,12,0.417,4.9,Other (Central/South/outside)
+us6000c3tv,5.0,-0.18,-0.202,0.202,6,0.833,5.0,Aegean/West Anatolia
+us6000jnsi,5.0,-0.33,-0.332,0.332,12,0.417,4.5,East Anatolia (EAF/Kahramanmaras)
+us7000nvuc,5.0,-0.49,-0.532,0.532,12,0.417,4.8,Other (Central/South/outside)
+us7000ms04,5.0,0.3,0.336,0.336,12,0.417,4.7,Aegean/West Anatolia
+us7000pdft,5.0,0.62,0.636,0.636,6,0.833,4.8,Aegean/West Anatolia
+us6000jm4u,4.0,0.08,0.098,0.108,6,0.667,4.6,East Anatolia (EAF/Kahramanmaras)
+us7000k970,4.0,0.045,0.045,0.045,12,0.333,4.5,Other (Central/South/outside)
+us6000jlq2,4.0,-0.665,-0.662,0.663,6,0.667,4.5,East Anatolia (EAF/Kahramanmaras)
+us7000bqjg,4.0,0.175,-0.033,0.422,18,0.222,5.1,Other (Central/South/outside)
+us7000h1b2,4.0,0.78,0.77,0.77,6,0.667,4.6,Other (Central/South/outside)
+us6000jlmd,4.0,-0.74,-0.43,0.69,18,0.222,4.9,East Anatolia (EAF/Kahramanmaras)
+us6000jlrc,4.0,-0.14,0.048,0.308,12,0.333,6.0,East Anatolia (EAF/Kahramanmaras)
+us6000jrn1,4.0,-0.13,-0.112,0.132,6,0.667,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000kzjz,4.0,0.365,0.438,0.438,30,0.133,4.7,East Anatolia (EAF/Kahramanmaras)
+us6000jmgg,4.0,0.04,0.035,0.04,12,0.333,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000rmjf,4.0,0.285,0.272,0.353,12,0.333,4.7,Aegean/West Anatolia
+us6000jm4n,4.0,0.285,0.285,0.285,24,0.167,4.7,East Anatolia (EAF/Kahramanmaras)
+us6000jmkh,4.0,0.885,0.875,0.875,6,0.667,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000jnzr,4.0,0.065,0.095,0.095,12,0.333,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000jrej,4.0,-0.795,-0.385,0.865,12,0.333,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000f8b9,4.0,-0.35,-0.32,0.34,6,0.667,4.7,Aegean/West Anatolia
+us7000ledq,4.0,0.05,-0.143,0.302,24,0.167,4.7,East Anatolia (EAF/Kahramanmaras)
+us7000nqls,4.0,0.36,0.325,0.445,18,0.222,5.1,East Anatolia (EAF/Kahramanmaras)
+us7000pdgq,4.0,0.615,0.638,0.638,6,0.667,4.6,Aegean/West Anatolia
+us6000jntw,4.0,-0.7,-0.732,0.732,6,0.667,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000jmnp,4.0,0.235,0.353,0.353,12,0.333,4.6,East Anatolia (EAF/Kahramanmaras)
+us6000jnss,4.0,0.195,0.2,0.2,12,0.333,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000bas2,4.0,0.045,0.058,0.068,6,0.667,4.8,Other (Central/South/outside)
+us7000i3yp,3.0,0.44,0.47,0.47,6,0.5,5.4,Aegean/West Anatolia
+us6000jlql,3.0,0.21,0.103,0.183,24,0.125,5.7,East Anatolia (EAF/Kahramanmaras)
+us60008522,3.0,0.44,0.463,0.463,12,0.25,4.6,East Anatolia (EAF/Kahramanmaras)
+us7000jmay,3.0,0.43,0.42,0.42,6,0.5,4.6,East Anatolia (EAF/Kahramanmaras)
+us7000hepi,3.0,0.92,0.923,0.923,6,0.5,4.9,Aegean/West Anatolia
+us6000jlp9,3.0,-0.17,-0.183,0.183,12,0.25,4.8,East Anatolia (EAF/Kahramanmaras)
+us6000jlnu,3.0,0.07,0.07,0.11,12,0.25,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000jntn,3.0,-0.93,-0.923,0.923,6,0.5,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000jlm9,3.0,0.2,0.107,0.62,12,0.25,5.6,East Anatolia (EAF/Kahramanmaras)
+us6000jlmh,3.0,0.7,0.79,0.79,12,0.25,5.3,East Anatolia (EAF/Kahramanmaras)
+us6000nigk,3.0,0.73,0.357,0.763,12,0.25,4.6,Other (Central/South/outside)
+us6000jq73,3.0,0.19,0.413,0.413,6,0.5,4.7,East Anatolia (EAF/Kahramanmaras)
+us6000jm2v,3.0,0.4,0.333,0.48,12,0.25,4.8,East Anatolia (EAF/Kahramanmaras)
+us70008cbe,3.0,0.18,0.17,0.17,6,0.5,5.2,East Anatolia (EAF/Kahramanmaras)
+us7000abxv,3.0,-0.19,-0.17,0.17,6,0.5,5.2,Aegean/West Anatolia
+us6000jnvk,3.0,0.63,0.647,0.647,6,0.5,4.8,East Anatolia (EAF/Kahramanmaras)
+us7000pdr4,3.0,-0.73,-0.45,0.57,6,0.5,4.6,Aegean/West Anatolia
+us6000jmn0,3.0,-0.31,-0.31,0.31,12,0.25,5.0,East Anatolia (EAF/Kahramanmaras)
+us6000aew8,3.0,0.54,0.407,0.407,6,0.5,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000csja,3.0,0.3,0.27,0.27,6,0.5,4.6,East Anatolia (EAF/Kahramanmaras)
+us6000ddra,3.0,-0.15,-0.107,0.107,6,0.5,4.8,Aegean/West Anatolia
+us6000epst,3.0,0.74,0.207,0.827,12,0.25,5.4,East Anatolia (EAF/Kahramanmaras)
+us6000jns1,3.0,0.95,0.75,0.75,12,0.25,4.6,East Anatolia (EAF/Kahramanmaras)
+us70008wkw,3.0,-0.09,-0.07,0.07,6,0.5,4.6,Other (Central/South/outside)
+us6000f1u4,2.0,0.815,0.815,0.815,6,0.333,5.2,Aegean/West Anatolia
+us6000f11n,2.0,0.755,0.755,0.755,6,0.333,4.7,Aegean/West Anatolia
+us6000e1bu,2.0,-0.635,-0.635,0.635,6,0.333,5.3,Aegean/West Anatolia
+us6000e2f0,2.0,-0.33,-0.33,0.33,6,0.333,5.0,Aegean/West Anatolia
+us6000fq9n,2.0,0.715,0.715,0.715,12,0.167,4.5,Aegean/West Anatolia
+us6000dgvq,2.0,0.655,0.655,0.655,12,0.167,4.6,North Anatolia/Black Sea
+us6000dfyz,2.0,0.69,0.69,0.69,6,0.333,4.8,Other (Central/South/outside)
+us6000jnt5,2.0,0.02,0.02,0.45,12,0.167,4.7,East Anatolia (EAF/Kahramanmaras)
+us7000jga3,2.0,-0.045,-0.045,0.065,6,0.333,4.6,East Anatolia (EAF/Kahramanmaras)
+us7000cr3p,2.0,-0.135,-0.135,0.135,18,0.111,4.7,Other (Central/South/outside)
+us6000jlqe,2.0,-0.405,-0.405,0.405,12,0.167,5.8,East Anatolia (EAF/Kahramanmaras)
+us6000jlth,2.0,0.12,0.12,0.12,18,0.111,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000jlp1,2.0,-0.36,-0.36,0.36,6,0.333,4.5,East Anatolia (EAF/Kahramanmaras)
+us7000mcxc,2.0,0.33,0.33,0.33,6,0.333,5.6,Other (Central/South/outside)
+us6000jnt4,2.0,0.14,0.14,0.14,6,0.333,4.6,East Anatolia (EAF/Kahramanmaras)
+us7000im0t,2.0,-0.03,-0.03,0.03,6,0.333,4.8,Other (Central/South/outside)
+us6000ka6g,2.0,0.615,0.615,0.615,6,0.333,4.7,East Anatolia (EAF/Kahramanmaras)
+us6000m009,2.0,0.49,0.49,0.49,6,0.333,4.9,North Anatolia/Black Sea
+us6000jlt7,2.0,0.025,0.025,0.265,18,0.111,4.9,East Anatolia (EAF/Kahramanmaras)
+us6000jlq1,2.0,0.225,0.225,0.225,18,0.111,4.6,East Anatolia (EAF/Kahramanmaras)
+us6000jm7h,2.0,-0.1,-0.1,0.15,12,0.167,4.6,East Anatolia (EAF/Kahramanmaras)
+us6000jm29,2.0,-0.93,-0.93,0.93,6,0.333,4.8,East Anatolia (EAF/Kahramanmaras)
+us6000lpk6,2.0,-0.42,-0.42,0.47,12,0.167,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000jmbq,2.0,0.745,0.745,0.745,6,0.333,4.6,East Anatolia (EAF/Kahramanmaras)
+us6000jnwy,1.0,-0.18,-0.18,0.18,12,0.083,4.7,East Anatolia (EAF/Kahramanmaras)
+us7000pb37,1.0,0.96,0.96,0.96,6,0.167,4.6,Aegean/West Anatolia
+us6000iq6f,1.0,-0.97,-0.97,0.97,6,0.167,4.6,Aegean/West Anatolia
+us7000m8v4,1.0,0.41,0.41,0.41,6,0.167,4.7,East Anatolia (EAF/Kahramanmaras)
+us6000b930,1.0,-0.36,-0.36,0.36,6,0.167,5.6,East Anatolia (EAF/Kahramanmaras)
+us6000jmdw,1.0,0.29,0.29,0.29,6,0.167,4.5,Other (Central/South/outside)
+us6000jm7f,1.0,0.74,0.74,0.74,6,0.167,5.3,East Anatolia (EAF/Kahramanmaras)
+us6000jpd5,1.0,0.67,0.67,0.67,6,0.167,4.8,Other (Central/South/outside)
+us7000aavx,1.0,0.58,0.58,0.58,6,0.167,5.4,Other (Central/South/outside)
+us7000f93t,1.0,-0.68,-0.68,0.68,6,0.167,4.5,Aegean/West Anatolia
+us7000bjmq,1.0,0.08,0.08,0.08,6,0.167,4.7,East Anatolia (EAF/Kahramanmaras)
+us7000hgyu,1.0,-0.19,-0.19,0.19,6,0.167,5.2,Other (Central/South/outside)
+us7000ki5u,1.0,-0.74,-0.74,0.74,6,0.167,5.5,Other (Central/South/outside)
+us7000k6ge,1.0,0.17,0.17,0.17,6,0.167,4.5,East Anatolia (EAF/Kahramanmaras)
+us7000jw42,1.0,-0.06,-0.06,0.06,6,0.167,5.1,Aegean/West Anatolia
+us6000a6qw,1.0,0.54,0.54,0.54,18,0.056,5.1,East Anatolia (EAF/Kahramanmaras)
+us60007d2r,,,,,6,,5.6,Aegean/West Anatolia
+us60007ewc,,,,,6,,6.7,East Anatolia (EAF/Kahramanmaras)
+us6000a2s4,,,,,6,,4.6,Aegean/West Anatolia
+us6000dzvs,,,,,6,,4.5,Aegean/West Anatolia
+us6000e33i,,,,,6,,4.6,Aegean/West Anatolia
+us6000jlm1,,,,,6,,6.7,East Anatolia (EAF/Kahramanmaras)
+us6000jlmf,,,,,12,,5.1,East Anatolia (EAF/Kahramanmaras)
+us6000jlnd,,,,,12,,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000jlnf,,,,,6,,5.0,East Anatolia (EAF/Kahramanmaras)
+us6000jlnv,,,,,6,,4.6,East Anatolia (EAF/Kahramanmaras)
+us6000jlqr,,,,,12,,5.1,East Anatolia (EAF/Kahramanmaras)
+us6000jlra,,,,,6,,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000jlrk,,,,,6,,4.6,East Anatolia (EAF/Kahramanmaras)
+us6000jlrv,,,,,12,,5.0,East Anatolia (EAF/Kahramanmaras)
+us6000jm3x,,,,,6,,4.5,Other (Central/South/outside)
+us6000jm55,,,,,6,,4.7,Other (Central/South/outside)
+us6000jmfn,,,,,6,,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000jmma,,,,,6,,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000jnt0,,,,,6,,5.4,East Anatolia (EAF/Kahramanmaras)
+us6000jnu5,,,,,6,,4.6,East Anatolia (EAF/Kahramanmaras)
+us6000jnut,,,,,6,,4.9,East Anatolia (EAF/Kahramanmaras)
+us6000jnuz,,,,,6,,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000jnw0,,,,,12,,4.5,East Anatolia (EAF/Kahramanmaras)
+us6000jnw7,,,,,6,,4.7,East Anatolia (EAF/Kahramanmaras)
+us6000jp45,,,,,12,,4.6,Other (Central/South/outside)
+us6000jqjc,,,,,12,,5.5,Other (Central/South/outside)
+us6000kz22,,,,,6,,4.8,Other (Central/South/outside)
+us6000nyvh,,,,,6,,4.6,Aegean/West Anatolia
+us6000py6h,,,,,6,,4.6,Other (Central/South/outside)
+us70007q3r,,,,,6,,4.9,Aegean/West Anatolia
+us70007rei,,,,,6,,4.7,Other (Central/South/outside)
+us70007v29,,,,,6,,5.8,Other (Central/South/outside)
+us70007v9g,,,,,6,,6.0,Other (Central/South/outside)
+us70008wl9,,,,,6,,4.5,Other (Central/South/outside)
+us7000f8ku,,,,,6,,4.6,Aegean/West Anatolia
+us7000fw5n,,,,,6,,4.7,East Anatolia (EAF/Kahramanmaras)
+us7000hge7,,,,,6,,4.6,Other (Central/South/outside)
+us7000i40j,,,,,6,,4.6,Aegean/West Anatolia
+us7000kqky,,,,,18,,4.8,East Anatolia (EAF/Kahramanmaras)
+us7000ltqd,,,,,6,,5.0,East Anatolia (EAF/Kahramanmaras)
+us7000m4jl,,,,,12,,4.8,Other (Central/South/outside)
+us7000nry6,,,,,6,,4.5,North Anatolia/Black Sea
+us7000pbir,,,,,6,,4.7,Aegean/West Anatolia
+us7000pcac,,,,,6,,4.8,Aegean/West Anatolia
+us7000pdf3,,,,,6,,4.5,Aegean/West Anatolia

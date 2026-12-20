@@ -1,0 +1,230 @@
+[
+ {
+  "name": "PhaseNet-original",
+  "group": "PhaseNet-original",
+  "tur": "sb",
+  "ref": [
+   "PhaseNet",
+   "original"
+  ],
+  "esik": {
+   "P": 0.35,
+   "S": 0.2
+  }
+ },
+ {
+  "name": "PhaseNet-stead",
+  "group": "PhaseNet-stead",
+  "tur": "sb",
+  "ref": [
+   "PhaseNet",
+   "stead"
+  ],
+  "esik": {
+   "P": 0.25,
+   "S": 0.3
+  }
+ },
+ {
+  "name": "PhaseNet-instance",
+  "group": "PhaseNet-instance",
+  "tur": "sb",
+  "ref": [
+   "PhaseNet",
+   "instance"
+  ],
+  "esik": {
+   "P": 0.35,
+   "S": 0.05
+  }
+ },
+ {
+  "name": "EQTransformer-original",
+  "group": "EQTransformer-original",
+  "tur": "sb",
+  "ref": [
+   "EQTransformer",
+   "original"
+  ],
+  "esik": {
+   "P": 0.15,
+   "S": 0.07
+  }
+ },
+ {
+  "name": "EQTransformer-stead",
+  "group": "EQTransformer-stead",
+  "tur": "sb",
+  "ref": [
+   "EQTransformer",
+   "stead"
+  ],
+  "esik": {
+   "P": 0.3,
+   "S": 0.25
+  }
+ },
+ {
+  "name": "EQTransformer-instance",
+  "group": "EQTransformer-instance",
+  "tur": "sb",
+  "ref": [
+   "EQTransformer",
+   "instance"
+  ],
+  "esik": {
+   "P": 0.35,
+   "S": 0.05
+  }
+ },
+ {
+  "name": "FT-M3f-s42",
+  "group": "FT-M3f",
+  "tur": "r1",
+  "ref": "FT-M3f-s42",
+  "esik": {
+   "P": 0.25,
+   "S": 0.15
+  }
+ },
+ {
+  "name": "FT-M3f-s1",
+  "group": "FT-M3f",
+  "tur": "r1",
+  "ref": "FT-M3f-s1",
+  "esik": {
+   "P": 0.2,
+   "S": 0.1
+  }
+ },
+ {
+  "name": "FT-M3f-s2",
+  "group": "FT-M3f",
+  "tur": "r1",
+  "ref": "FT-M3f-s2",
+  "esik": {
+   "P": 0.25,
+   "S": 0.12
+  }
+ },
+ {
+  "name": "CRNN-M3f-s42",
+  "group": "CRNN-M3f",
+  "tur": "r1",
+  "ref": "CRNN-M3f-s42",
+  "esik": {
+   "P": 0.35,
+   "S": 0.3
+  }
+ },
+ {
+  "name": "CRNN-M3f-s1",
+  "group": "CRNN-M3f",
+  "tur": "r1",
+  "ref": "CRNN-M3f-s1",
+  "esik": {
+   "P": 0.4,
+   "S": 0.3
+  }
+ },
+ {
+  "name": "CRNN-M3f-s2",
+  "group": "CRNN-M3f",
+  "tur": "r1",
+  "ref": "CRNN-M3f-s2",
+  "esik": {
+   "P": 0.4,
+   "S": 0.35
+  }
+ },
+ {
+  "name": "R2:Topluluk-B",
+  "group": "R2:Topluluk-B",
+  "tur": "x",
+  "ref": "S3x3+FT3+PN-stead",
+  "esik": {
+   "P": 0.25,
+   "S": 0.25
+  }
+ },
+ {
+  "name": "R2:Topluluk-C",
+  "group": "R2:Topluluk-C",
+  "tur": "x",
+  "ref": "S3x3+CRNN3+PN-stead",
+  "esik": {
+   "P": 0.25,
+   "S": 0.3
+  }
+ },
+ {
+  "name": "R2:CRNN-S3-s1",
+  "group": "R2:CRNN-S3",
+  "tur": "x",
+  "ref": "S3-s42",
+  "esik": {
+   "P": 0.4,
+   "S": 0.35
+  }
+ },
+ {
+  "name": "R2:CRNN-S3-s2",
+  "group": "R2:CRNN-S3",
+  "tur": "x",
+  "ref": "S3-s1",
+  "esik": {
+   "P": 0.4,
+   "S": 0.35
+  }
+ },
+ {
+  "name": "R2:CRNN-S3-s3",
+  "group": "R2:CRNN-S3",
+  "tur": "x",
+  "ref": "S3-s2",
+  "esik": {
+   "P": 0.35,
+   "S": 0.3
+  }
+ },
+ {
+  "name": "R3:CRNN-D-s1",
+  "group": "R3:CRNN-D",
+  "tur": "x",
+  "ref": "D3-s42",
+  "esik": {
+   "P": 0.25,
+   "S": 0.2
+  }
+ },
+ {
+  "name": "R3:CRNN-D-s2",
+  "group": "R3:CRNN-D",
+  "tur": "x",
+  "ref": "D3-s1",
+  "esik": {
+   "P": 0.3,
+   "S": 0.2
+  }
+ },
+ {
+  "name": "R3:CRNN-D-s3",
+  "group": "R3:CRNN-D",
+  "tur": "x",
+  "ref": "D3-s2",
+  "esik": {
+   "P": 0.3,
+   "S": 0.25
+  }
+ },
+ {
+  "name": "R3:Topluluk-E",
+  "group": "R3:Topluluk-E",
+  "tur": "x",
+  "ref": "S3x3+FT3+PN-stead+PN-instance",
+  "esik": {
+   "P": 0.25,
+   "S": 0.2
+  }
+ }
+]

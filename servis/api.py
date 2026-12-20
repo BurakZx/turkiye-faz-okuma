@@ -65,8 +65,10 @@ def uygulama_olustur(db_yolu: str | Path, okuyucu: FazOkuyucu, arsiv: str | Path
         kid = con.execute("INSERT INTO kayit (ag, istasyon, baslangic, bitis, dosya) VALUES (?,?,?,?,?)",
                           (ag, ist, str(bas), str(bit), str(yol))).lastrowid
         cikti = []
+        kabul = getattr(okuyucu, "kabul", None) or {}  # faz -> kalibre edilmiş eşik (None = hiç kabul yok)
         for o in okuyucu.oku(akis):
-            durum = "otomatik_kabul" if o.olasilik >= OTOMATIK_KABUL_ESIGI else "bekliyor"
+            esik = kabul.get(o.faz, OTOMATIK_KABUL_ESIGI)
+            durum = "otomatik_kabul" if esik is not None and o.olasilik >= esik else "bekliyor"
             oid = con.execute("INSERT INTO faz_okumasi (kayit_id, model_surumu_id, faz, zaman, olasilik, durum) "
                               "VALUES (?,?,?,?,?,?)", (kid, msid, o.faz, str(o.zaman), o.olasilik, durum)).lastrowid
             cikti.append({"okuma_id": oid, "faz": o.faz, "zaman": str(o.zaman),
@@ -111,9 +113,37 @@ def uygulama_olustur(db_yolu: str | Path, okuyucu: FazOkuyucu, arsiv: str | Path
     return app
 
 
+def _okuyucu_sec():
+    """FAZ_MODEL: pretrained (varsayılan) | crnn-v3 | ft-w5. Eşikler doğrulama kümesinde seçilmiştir."""
+    import json
+
+    from .okuyucu import SeisBenchOkuyucu, TorchOkuyucu
+    ad = os.environ.get("FAZ_MODEL", "pretrained")
+    if ad == "crnn-v3":
+        o = TorchOkuyucu.kontrol_noktasindan("crnn", KOK / "modeller" / "crnn_v3.pt", {"P": 0.45, "S": 0.35})
+    elif ad == "ft-w5":
+        o = TorchOkuyucu.kontrol_noktasindan("phasenet-stead", KOK / "modeller" / "pn_stead_ft_w5.pt",
+                                             {"P": 0.20, "S": 0.10})
+    elif ad in ("crnn-final", "ft-final"):
+        # donmuş nihai modeller (tohum 42) ve doğrulama kümesinde seçilmiş eşikler: sonuclar/final_esikler.json.
+        # Kalibrasyon testini geçmediklerinden otomatik kabul yoktur: her okuma analiste gider.
+        esik = json.loads((KOK / "sonuclar" / "final_esikler.json").read_text())
+        if ad == "crnn-final":
+            o = TorchOkuyucu.kontrol_noktasindan("crnn", KOK / "modeller" / "crnn_M3f_s42.pt", esik["CRNN-M3f-s42"])
+        else:
+            o = TorchOkuyucu.kontrol_noktasindan("phasenet-stead", KOK / "modeller" / "pn_M3f.pt", esik["FT-M3f-s42"])
+        o.kabul = {"P": None, "S": None}
+        return o
+    else:
+        return SeisBenchOkuyucu()
+    kal = KOK / "modeller" / "kalibrasyon.json"  # src/kalibrasyon.py çıktısı: faz başına otomatik kabul eşiği
+    if kal.exists():
+        o.kabul = json.loads(kal.read_text()).get(ad)
+    return o
+
+
 def _varsayilan():
-    from .okuyucu import SeisBenchOkuyucu
-    return uygulama_olustur(os.environ.get("FAZ_DB", KOK / "servis" / "faz.db"), SeisBenchOkuyucu(),
+    return uygulama_olustur(os.environ.get("FAZ_DB", KOK / "servis" / "faz.db"), _okuyucu_sec(),
                             os.environ.get("FAZ_ARSIV", KOK / "servis" / "arsiv"))
 
 

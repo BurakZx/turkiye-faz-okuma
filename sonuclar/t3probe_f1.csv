@@ -1,0 +1,69 @@
+model,group,faz,esik,olay,referans,F1,ci_lo,ci_hi
+PhaseNet-original,PhaseNet-original,P,0.35,26,120,0.726,0.594,0.826
+PhaseNet-original,PhaseNet-original,S,0.2,26,44,0.565,0.404,0.725
+PhaseNet-stead,PhaseNet-stead,P,0.25,26,120,0.707,0.56,0.826
+PhaseNet-stead,PhaseNet-stead,S,0.3,26,44,0.609,0.444,0.784
+PhaseNet-instance,PhaseNet-instance,P,0.35,26,120,0.708,0.559,0.829
+PhaseNet-instance,PhaseNet-instance,S,0.05,26,44,0.617,0.448,0.795
+EQTransformer-original,EQTransformer-original,P,0.15,26,120,0.559,0.409,0.684
+EQTransformer-original,EQTransformer-original,S,0.07,26,44,0.651,0.458,0.84
+EQTransformer-stead,EQTransformer-stead,P,0.3,26,120,0.742,0.608,0.848
+EQTransformer-stead,EQTransformer-stead,S,0.25,26,44,0.607,0.425,0.794
+EQTransformer-instance,EQTransformer-instance,P,0.35,26,120,0.755,0.614,0.865
+EQTransformer-instance,EQTransformer-instance,S,0.05,26,44,0.619,0.426,0.8
+FT-M3f-s42,FT-M3f,P,0.25,26,120,0.752,0.627,0.85
+FT-M3f-s42,FT-M3f,S,0.15,26,44,0.659,0.5,0.812
+FT-M3f-s1,FT-M3f,P,0.2,26,120,0.727,0.591,0.836
+FT-M3f-s1,FT-M3f,S,0.1,26,44,0.667,0.528,0.809
+FT-M3f-s2,FT-M3f,P,0.25,26,120,0.744,0.611,0.846
+FT-M3f-s2,FT-M3f,S,0.12,26,44,0.68,0.514,0.844
+CRNN-M3f-s42,CRNN-M3f,P,0.35,26,120,0.706,0.564,0.824
+CRNN-M3f-s42,CRNN-M3f,S,0.3,26,44,0.667,0.517,0.825
+CRNN-M3f-s1,CRNN-M3f,P,0.4,26,120,0.754,0.6,0.877
+CRNN-M3f-s1,CRNN-M3f,S,0.3,26,44,0.628,0.469,0.81
+CRNN-M3f-s2,CRNN-M3f,P,0.4,26,120,0.738,0.611,0.844
+CRNN-M3f-s2,CRNN-M3f,S,0.35,26,44,0.535,0.394,0.688
+R2:Topluluk-B,R2:Topluluk-B,P,0.25,26,120,0.725,0.576,0.838
+R2:Topluluk-B,R2:Topluluk-B,S,0.25,26,44,0.652,0.486,0.815
+R2:Topluluk-C,R2:Topluluk-C,P,0.25,26,120,0.744,0.602,0.856
+R2:Topluluk-C,R2:Topluluk-C,S,0.3,26,44,0.644,0.483,0.812
+R2:CRNN-S3-s1,R2:CRNN-S3,P,0.4,26,120,0.738,0.596,0.85
+R2:CRNN-S3-s1,R2:CRNN-S3,S,0.35,26,44,0.607,0.427,0.795
+R2:CRNN-S3-s2,R2:CRNN-S3,P,0.4,26,120,0.736,0.593,0.851
+R2:CRNN-S3-s2,R2:CRNN-S3,S,0.35,26,44,0.571,0.447,0.71
+R2:CRNN-S3-s3,R2:CRNN-S3,P,0.35,26,120,0.725,0.58,0.836
+R2:CRNN-S3-s3,R2:CRNN-S3,S,0.3,26,44,0.66,0.521,0.809
+R3:CRNN-D-s1,R3:CRNN-D,P,0.25,26,120,0.732,0.583,0.851
+R3:CRNN-D-s1,R3:CRNN-D,S,0.2,26,44,0.66,0.5,0.824
+R3:CRNN-D-s2,R3:CRNN-D,P,0.3,26,120,0.749,0.61,0.858
+R3:CRNN-D-s2,R3:CRNN-D,S,0.2,26,44,0.674,0.532,0.818
+R3:CRNN-D-s3,R3:CRNN-D,P,0.3,26,120,0.748,0.608,0.862
+R3:CRNN-D-s3,R3:CRNN-D,S,0.25,26,44,0.667,0.48,0.839
+R3:Topluluk-E,R3:Topluluk-E,P,0.25,26,120,0.739,0.588,0.855
+R3:Topluluk-E,R3:Topluluk-E,S,0.2,26,44,0.652,0.486,0.817
+PhaseNet-original (mean over 1),PhaseNet-original,P,,26,120,0.726,0.594,0.826
+PhaseNet-original (mean over 1),PhaseNet-original,S,,26,44,0.565,0.404,0.725
+PhaseNet-stead (mean over 1),PhaseNet-stead,P,,26,120,0.707,0.56,0.826
+PhaseNet-stead (mean over 1),PhaseNet-stead,S,,26,44,0.609,0.444,0.784
+PhaseNet-instance (mean over 1),PhaseNet-instance,P,,26,120,0.708,0.559,0.829
+PhaseNet-instance (mean over 1),PhaseNet-instance,S,,26,44,0.617,0.448,0.795
+EQTransformer-original (mean over 1),EQTransformer-original,P,,26,120,0.559,0.409,0.684
+EQTransformer-original (mean over 1),EQTransformer-original,S,,26,44,0.651,0.458,0.84
+EQTransformer-stead (mean over 1),EQTransformer-stead,P,,26,120,0.742,0.608,0.848
+EQTransformer-stead (mean over 1),EQTransformer-stead,S,,26,44,0.607,0.425,0.794
+EQTransformer-instance (mean over 1),EQTransformer-instance,P,,26,120,0.755,0.614,0.865
+EQTransformer-instance (mean over 1),EQTransformer-instance,S,,26,44,0.619,0.426,0.8
+FT-M3f (mean over 3),FT-M3f,P,,26,120,0.741,0.61,0.843
+FT-M3f (mean over 3),FT-M3f,S,,26,44,0.669,0.521,0.819
+CRNN-M3f (mean over 3),CRNN-M3f,P,,26,120,0.733,0.595,0.844
+CRNN-M3f (mean over 3),CRNN-M3f,S,,26,44,0.61,0.472,0.762
+R2:Topluluk-B (mean over 1),R2:Topluluk-B,P,,26,120,0.725,0.576,0.838
+R2:Topluluk-B (mean over 1),R2:Topluluk-B,S,,26,44,0.652,0.486,0.815
+R2:Topluluk-C (mean over 1),R2:Topluluk-C,P,,26,120,0.744,0.602,0.856
+R2:Topluluk-C (mean over 1),R2:Topluluk-C,S,,26,44,0.644,0.483,0.812
+R2:CRNN-S3 (mean over 3),R2:CRNN-S3,P,,26,120,0.733,0.592,0.844
+R2:CRNN-S3 (mean over 3),R2:CRNN-S3,S,,26,44,0.613,0.469,0.764
+R3:CRNN-D (mean over 3),R3:CRNN-D,P,,26,120,0.743,0.602,0.856
+R3:CRNN-D (mean over 3),R3:CRNN-D,S,,26,44,0.667,0.504,0.824
+R3:Topluluk-E (mean over 1),R3:Topluluk-E,P,,26,120,0.739,0.588,0.855
+R3:Topluluk-E (mean over 1),R3:Topluluk-E,S,,26,44,0.652,0.486,0.817

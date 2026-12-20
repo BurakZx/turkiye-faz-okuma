@@ -1,0 +1,5 @@
+model,faz,hedef_precision,kabul_esigi,val_picks,val_precision_tumu,ECE_val,ECE_test
+crnn-v3,P,0.9,,196,0.75,0.184,0.202
+crnn-v3,S,0.9,,72,0.667,0.241,0.298
+ft-w5,P,0.9,,215,0.698,0.345,0.348
+ft-w5,S,0.9,,77,0.688,0.528,0.516

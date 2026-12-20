@@ -1,4 +1,4 @@
-# Python 3.12 ile denendi (9 Kasım 2026)
+# Python 3.12 ile denendi (uygulama/.venv: CPU; uygulama/.venv-gpu: CUDA sürümü, aynı sürümler)
 # PyTorch CPU sürümü:  pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
 # NVIDIA GPU ile eğitim için PyTorch'un CUDA sürümünü pytorch.org'daki komutla kurun.
 torch==2.15.0
@@ -7,6 +7,8 @@ seisbench==0.12.7
 numpy==2.5.4
 pandas==3.1.1
 matplotlib==3.11.2
+pillow==13.0.0
+requests==2.34.2
 h5py==3.16.0
 pytest==9.2.0
 scipy==1.18.1
@@ -17,3 +19,6 @@ python-multipart==0.0.33
 httpx==0.28.1
 streamlit==1.67.0
 playwright==1.64.1   # yalnızca servis/ekran_goruntusu.py için; ardından: playwright install chromium
+
+# GPU notu: egitim icin ayri bir sanal ortam kullanildi (torch==2.15.0, PyPI Linux tekerlegi CUDA surumudur;
+# digerleri ayni). CPU ortaminda torch==2.15.0+cpu kullanildi (--index-url https://download.pytorch.org/whl/cpu).
